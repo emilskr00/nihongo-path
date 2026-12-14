@@ -10,22 +10,77 @@ A Japanese study app built around spaced repetition. It starts with hiragana and
 
 Content: 224 kana, 51 hiragana words, 40 katakana loanwords, 30 phrases, 62 core words and 96 kanji.
 
-## Use it with your own Claude (recommended)
+## Setup
 
-Run it as a Claude artifact in your own account. Your progress is then saved privately to your Claude account and syncs to every device where you're signed in to claude.ai.
+There are three ways to run it. Option A is recommended, because your progress syncs across all your devices.
 
-1. Download [`index.html`](index.html).
-2. Give the file to Claude (in claude.ai or Claude Code) and send something like:
+| | Progress saved in | Syncs across devices | Audio |
+|---|---|---|---|
+| **A. Your own Claude artifact** | Your Claude account | Yes | Claude voice |
+| **B. Your own GitHub Pages copy** | That browser | No (use Backup and restore) | Browser voice, if it has a Japanese one |
+| **C. Open the file locally** | That browser | No (use Backup and restore) | Browser voice, if it has a Japanese one |
 
-   > Publish this file as an artifact called "Nihongo path", unchanged. Give it the `db`, `user` and `tts` capabilities so my progress is saved to my account and it can read Japanese aloud.
+### A. Your own Claude artifact (recommended)
 
-3. Open the link Claude gives you. On a phone, add it to your home screen from the browser's share menu.
+You need a Claude account. Publish your **own** copy instead of opening someone else's shared link, so your progress lives in your account.
 
-Your progress is stored under your own user id and only you can see it. If your Claude can't give the page storage, the app still works and saves progress in your browser instead.
+**In claude.ai (web, desktop or mobile app)**
 
-## Use it without Claude
+1. Download the app file: open [`index.html`](index.html) on GitHub, then click **Download raw file** (the download icon at the top right of the file view). You can also use **Code → Download ZIP** on the repo's front page and unzip it.
+2. Start a new chat in Claude and attach `index.html`.
+3. Send this message:
 
-Open `index.html` in a browser, or host it on any static host such as GitHub Pages. Progress is saved in that browser only. To move it to another device, use **Backup and restore** at the bottom of the page.
+   > Publish this file as an artifact called "Nihongo path" without changing it. Give it the `db`, `user` and `tts` capabilities, and `ui` with `claims: "all"`, so my progress is saved privately to my account and it can read Japanese aloud.
+
+4. Open the link Claude gives you, and bookmark it. It's private to you.
+
+**In Claude Code**
+
+1. Clone the repo and open a session in it:
+   ```
+   git clone https://github.com/emilskr00/nihongo-path.git
+   cd nihongo-path
+   claude
+   ```
+2. Say **"Set this app up for me as an artifact."** The repo's `CLAUDE.md` tells Claude exactly how. This needs the Claude artifacts connector to be available in your Claude Code.
+
+**Check that it works:** under the buttons at the top of the page, the status line should read **"Progress synced to your Claude account."** If it says "saved in this browser only", see [Troubleshooting](#troubleshooting).
+
+**On your phone:** sign in to claude.ai with the same account and open the same link.
+- **iPhone/iPad (Safari):** tap Share, then **Add to Home Screen**.
+- **Android (Chrome):** tap ⋮, then **Add to Home screen**.
+
+### B. Your own GitHub Pages copy (no Claude needed)
+
+1. Click **Fork** at the top of this repo.
+2. In your fork, go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, select branch **main** and folder **/ (root)**, then click **Save**.
+3. After a minute or two, your copy is live at `https://<your-username>.github.io/nihongo-path/`.
+
+### C. Open the file locally
+
+Download `index.html` as in A1 and double-click it. It opens in your browser and works offline. Without an internet connection it uses your system's fonts instead of the handwriting-style one.
+
+### First steps in the app
+
+- **Already know hiragana?** Press **I already know hiragana**. It's checked again in two days, so anything you've forgotten will come back up.
+- Press **Learn** on a step to get 5 new items (5, 10 or 15, set in **Settings**), then take the short quiz.
+- Come back when reviews are due. A few minutes every day works best.
+- **Typing:** type every kana, so 東京 is `toukyou` and コーヒー is `koohii` or `ko-hi-`. A Japanese keyboard works too.
+
+### Updating to a new version
+
+Download the new `index.html` and ask Claude: *"Republish this file to my Nihongo path artifact, unchanged."* Use the **same** artifact, not a new one, and your progress is kept. With GitHub Pages, click **Sync fork** on your fork.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Status line says "saved in this browser only" | The artifact is missing its storage. Ask Claude: *"Give my Nihongo path artifact the `db` and `user` capabilities."* Then reload. |
+| Progress is missing on another device | Make sure you're signed in to the **same** Claude account and opening **your own** artifact link, not a copy someone shared. |
+| "Sync is slow to answer" or "Could not reach sync" | Your progress is kept in the browser and syncs once the connection is back. Reload the page later. |
+| No sound | In a Claude artifact, ask Claude to add the `tts` capability. Elsewhere, the app uses your browser's speech, which needs a Japanese voice installed on your device. |
+| Moving progress between copies (for example, GitHub Pages to Claude) | Use **Backup and restore** at the bottom of the page: **Copy progress** in the old copy, then paste it and **Restore** in the new one. |
+| A step is locked and you want it now | Steps open at 80% familiar. To open one early, see [Customising](#customising). |
 
 ## Customising
 
